@@ -1,0 +1,15 @@
+# Dependencies & builds
+frontend/node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Large uncompressed CSV (backend/dataverse_r2_oct2026.csv.gz is tracked instead)
+dataverse_r2_oct2026.csv
+
+# Local env files
+.env
+.env.*
+!.env.example

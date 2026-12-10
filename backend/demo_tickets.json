@@ -1,0 +1,94 @@
+[
+  {
+    "id": "CL-2026-68E44",
+    "created_at": "2026-12-09T15:16:31Z",
+    "complaint_type": "Abandoned Vehicle",
+    "descriptor": "With License Plate",
+    "borough": "Bronx",
+    "community_board": "12 Bronx",
+    "channel": "Online",
+    "status": "Open",
+    "routed_agency": "NYPD",
+    "routed_agency_name": "New York City Police Department",
+    "predicted_closure_prob_pct": 100.0,
+    "sla_tier": "Rapid (<4h)",
+    "eta_median_hours": 2.3,
+    "flags": [
+      {
+        "severity": "info",
+        "code": "PHANTOM_CLOSURE_RISK",
+        "title": "High Speed / Low Substantive Enforcement Risk",
+        "detail": "NYPD closes 99.99% in ~1.3h, but 81.3% close with 'No Violation / No Action Needed'. Recommend live photo/audio verification or dynamic patrol windowing."
+      }
+    ]
+  },
+  {
+    "id": "CL-2026-4B08E",
+    "created_at": "2026-12-09T15:16:11Z",
+    "complaint_type": "For Hire Vehicle Complaint",
+    "descriptor": "Driver Complaint - Non Passenger",
+    "borough": "Staten Island",
+    "community_board": "12 Queens",
+    "channel": "Unknown",
+    "status": "Open",
+    "routed_agency": "TLC",
+    "routed_agency_name": "Taxi and Limousine Commission",
+    "predicted_closure_prob_pct": 1.2,
+    "sla_tier": "Backlog (>7d / Open)",
+    "eta_median_hours": 550.7,
+    "flags": [
+      {
+        "severity": "critical",
+        "code": "SLA_BLACK_HOLE",
+        "title": "Chronic Backlog Agency Alert",
+        "detail": "TLC has a 1.2% closure rate for this category. Escalate SLA transparency and milestone updates to resident."
+      }
+    ]
+  },
+  {
+    "id": "CL-2026-90412",
+    "created_at": "2026-12-09T14:15:00Z",
+    "complaint_type": "Heat/Hot Water",
+    "descriptor": "Entire Building",
+    "borough": "Bronx",
+    "community_board": "05 Bronx",
+    "channel": "Mobile",
+    "status": "In Progress",
+    "routed_agency": "HPD",
+    "routed_agency_name": "Department of Housing Preservation and Development",
+    "predicted_closure_prob_pct": 89.7,
+    "sla_tier": "Standard (4\u201348h)",
+    "eta_median_hours": 36.1,
+    "flags": [
+      {
+        "severity": "warning",
+        "code": "ACCESS_DENIED_RISK",
+        "title": "Inspection Access & Duplicate Risk",
+        "detail": "31.0% of closed HPD tickets fail due to 'Unable to Gain Access'. Pre-scheduled SMS window recommended."
+      }
+    ]
+  },
+  {
+    "id": "CL-2026-90413",
+    "created_at": "2026-12-09T14:28:00Z",
+    "complaint_type": "Noise - Residential",
+    "descriptor": "Loud Music/Party",
+    "borough": "Brooklyn",
+    "community_board": "01 Brooklyn",
+    "channel": "Online",
+    "status": "Assigned",
+    "routed_agency": "NYPD",
+    "routed_agency_name": "New York City Police Department",
+    "predicted_closure_prob_pct": 100.0,
+    "sla_tier": "Rapid (<4h)",
+    "eta_median_hours": 1.2,
+    "flags": [
+      {
+        "severity": "info",
+        "code": "PHANTOM_CLOSURE_RISK",
+        "title": "High Speed / Low Substantive Enforcement Risk",
+        "detail": "81.3% of NYPD tickets close with 'No Violation / No Action Needed'. Audio clip attachment advised."
+      }
+    ]
+  }
+]
