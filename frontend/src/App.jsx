@@ -22,6 +22,8 @@ const NAV_LINKS = [
 
 export default function App() {
   const [weightedMode, setWeightedMode] = useState(true);
+  const [slowBoot, setSlowBoot] = useState(false);
+  const [retryKey, setRetryKey] = useState(0);
   const [state, setState] = useState({
     loading: true,
     error: null,
@@ -41,6 +43,10 @@ export default function App() {
   const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 24, restDelta: 0.001 });
 
   useEffect(() => {
+    setSlowBoot(false);
+    const slowTimer = setTimeout(() => setSlowBoot(true), 4000);
+    setState((s) => ({ ...s, loading: true, error: null }));
+
     Promise.all([
       api.overview(),
       api.insights(),
@@ -52,6 +58,7 @@ export default function App() {
       api.recommendations(),
     ])
       .then(([ov, ins, ag, bo, ch, ts, mp, rec]) => {
+        clearTimeout(slowTimer);
         setState({
           loading: false,
           error: null,
@@ -68,9 +75,12 @@ export default function App() {
         });
       })
       .catch((err) => {
+        clearTimeout(slowTimer);
         setState((s) => ({ ...s, loading: false, error: err.message }));
       });
-  }, []);
+
+    return () => clearTimeout(slowTimer);
+  }, [retryKey]);
 
   if (state.loading) {
     return (
@@ -86,6 +96,11 @@ export default function App() {
         <p className="text-xs font-mono text-slate-400 mt-1">
           Connecting to FastAPI backend & 229,172 NYC 311 records...
         </p>
+        {slowBoot && (
+          <p className="text-xs font-mono text-amber-300 mt-3 max-w-md">
+            Waking Render free-tier instance (~20–40s on cold start). Hang tight!
+          </p>
+        )}
       </div>
     );
   }
@@ -97,6 +112,12 @@ export default function App() {
           <Activity className="w-10 h-10 text-rose-400 mx-auto mb-3" />
           <h2 className="text-xl font-bold text-white">Backend Connection Needed</h2>
           <p className="text-sm text-slate-400 mt-2">{state.error}</p>
+          <button
+            onClick={() => setRetryKey((k) => k + 1)}
+            className="mt-4 px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-xs font-mono cursor-pointer transition-all"
+          >
+            Retry Connection
+          </button>
           <pre className="mt-4 p-3 rounded-xl bg-slate-950 text-xs font-mono text-cyan-300 text-left overflow-x-auto">
             uvicorn main:app --app-dir backend --port 8000
           </pre>

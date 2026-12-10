@@ -1,4 +1,13 @@
-const rawApiUrl = (import.meta.env.VITE_API_URL || '').trim().replace(/\/$/, '');
+const isLocalHost =
+  typeof window !== 'undefined' &&
+  ['localhost', '127.0.0.1'].includes(window.location.hostname);
+
+const DEFAULT_RENDER_URL = 'https://civicline.onrender.com';
+const rawApiUrl = (
+  import.meta.env.VITE_API_URL || (isLocalHost ? '' : DEFAULT_RENDER_URL)
+)
+  .trim()
+  .replace(/\/$/, '');
 const API_BASE = rawApiUrl ? `${rawApiUrl}/api` : '/api';
 
 async function fetchJson(path, options = {}) {
